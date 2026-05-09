@@ -25,13 +25,13 @@ export default function App() {
             <span className="header-flag">🇦🇺</span>
             <div>
               <h1 className="header-title">멜버른 여행 플래너</h1>
-              <p className="header-subtitle">Melbourne, Australia · 2026.05.17 – 05.31</p>
+              <p className="header-subtitle">Melbourne, Australia · 2026.05.16 – 06.01</p>
             </div>
           </div>
           <div className="header-right">
             <div className="header-meta">
               <div className="header-badge">
-                <span className="badge-num">15</span>
+                <span className="badge-num">17</span>
                 <span className="badge-text">일간</span>
               </div>
               <div className="header-badge">
