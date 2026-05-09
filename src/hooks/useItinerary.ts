@@ -2,7 +2,7 @@ import { useState, useCallback } from 'react';
 import { DAYS as DEFAULT_DAYS } from '../data/itinerary';
 import type { DayPlan, Activity } from '../data/itinerary';
 
-const STORAGE_KEY = 'meltrip_itinerary_v1';
+const STORAGE_KEY = 'meltrip_itinerary_v2';
 
 function load(): DayPlan[] {
   try {
