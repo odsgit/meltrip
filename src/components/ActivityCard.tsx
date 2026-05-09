@@ -5,9 +5,10 @@ import { CATEGORY_META } from '../data/itinerary';
 interface Props {
   activity: Activity;
   isLast: boolean;
+  onEdit: () => void;
 }
 
-export default function ActivityCard({ activity, isLast }: Props) {
+export default function ActivityCard({ activity, isLast, onEdit }: Props) {
   const [expanded, setExpanded] = useState(false);
   const meta = CATEGORY_META[activity.category];
 
@@ -40,7 +41,16 @@ export default function ActivityCard({ activity, isLast }: Props) {
               >
                 {meta.emoji} {meta.label}
               </span>
-              <span className="expand-icon">{expanded ? '▲' : '▼'}</span>
+              <div className="activity-top-actions">
+                <button
+                  className="edit-icon-btn"
+                  title="일정 수정"
+                  onClick={e => { e.stopPropagation(); onEdit(); }}
+                >
+                  ✏️
+                </button>
+                <span className="expand-icon">{expanded ? '▲' : '▼'}</span>
+              </div>
             </div>
 
             <h3 className="activity-title">{activity.title}</h3>
@@ -54,7 +64,7 @@ export default function ActivityCard({ activity, isLast }: Props) {
         </div>
 
         {expanded && (
-          <div className="activity-details" onClick={(e) => e.stopPropagation()}>
+          <div className="activity-details" onClick={e => e.stopPropagation()}>
             <div className="divider" />
             <p className="activity-description">{activity.description}</p>
 
@@ -80,12 +90,9 @@ export default function ActivityCard({ activity, isLast }: Props) {
             </div>
 
             <div className="activity-actions">
-              <button className="btn-map" onClick={openMap}>
-                🗺️ 지도 보기
-              </button>
-              <button className="btn-collapse" onClick={() => setExpanded(false)}>
-                닫기 ▲
-              </button>
+              <button className="btn-map" onClick={openMap}>🗺️ 지도 보기</button>
+              <button className="btn-edit-detail" onClick={() => { onEdit(); }}>✏️ 수정</button>
+              <button className="btn-collapse" onClick={() => setExpanded(false)}>닫기 ▲</button>
             </div>
           </div>
         )}
